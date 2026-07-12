@@ -1,7 +1,7 @@
 import axios from 'axios';
 
-// FORCED LIVE URL FOR 5PM DEADLINE
-const API_BASE_URL = 'https://ecosphereesgmanagementplatform-production.up.railway.app/api';
+// Use relative /api so Vercel proxy forwards to Railway — no DNS issues
+const API_BASE_URL = '/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
