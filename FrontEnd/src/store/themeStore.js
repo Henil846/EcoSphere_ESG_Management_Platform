@@ -4,14 +4,14 @@ import { create } from 'zustand';
 
 const getInitialTheme = () => {
   if (typeof window === 'undefined') return 'light';
-  const stored = localStorage.getItem('ecosphere-theme');
+  const stored = localStorage.getItem('ecosphere-ui-theme');
   if (stored === 'dark' || stored === 'light') return stored;
   return 'light'; // Default to light theme explicitly
 };
 
 const applyTheme = (theme) => {
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('ecosphere-theme', theme);
+  localStorage.setItem('ecosphere-ui-theme', theme);
 };
 
 const useThemeStore = create((set) => ({
