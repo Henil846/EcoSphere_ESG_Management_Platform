@@ -16,7 +16,7 @@ const useAuthStore = create((set) => ({
         role: 'Client',
         location: 'Default',
       });
-      set({ user: res.data.user, isLoading: false });
+      set({ user: { ...res.data.user, name }, isLoading: false });
       return { success: true };
     } catch (err) {
       const message = err.response?.data?.message || 'Registration failed';
@@ -33,6 +33,29 @@ const useAuthStore = create((set) => ({
       return { success: true };
     } catch (err) {
       const message = err.response?.data?.message || 'Login failed';
+      set({ error: message, isLoading: false });
+      return { success: false, message };
+    }
+  },
+
+  fetchProfile: async () => {
+    try {
+      const res = await api.get('/user/profile');
+      set({ user: res.data.user });
+      return { success: true };
+    } catch (err) {
+      return { success: false };
+    }
+  },
+
+  updateProfile: async (data) => {
+    set({ isLoading: true, error: null });
+    try {
+      const res = await api.put('/user/profile', data);
+      set({ user: res.data.user, isLoading: false });
+      return { success: true };
+    } catch (err) {
+      const message = err.response?.data?.message || 'Update failed';
       set({ error: message, isLoading: false });
       return { success: false, message };
     }

@@ -150,7 +150,7 @@ export default function DashboardPage() {
         </nav>
 
         <div className="dash-sidebar__bottom">
-          <button className="dash-sidebar__item" onClick={() => {}}>
+          <button className="dash-sidebar__item" onClick={() => navigate('/settings')}>
             <Icon name="settings" />
             <span className="dash-sidebar__label">Settings</span>
           </button>

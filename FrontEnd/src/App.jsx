@@ -5,6 +5,7 @@ import SignupPage from './pages/Auth/SignupPage';
 import DashboardPage from './pages/Dashboard/DashboardPage';
 import HelpPage from './pages/Help/HelpPage';
 import LegalPage from './pages/Legal/LegalPage';
+import SettingsPage from './pages/Settings/SettingsPage';
 
 // Redirect authenticated users away from auth pages
 function GuestRoute({ children }) {
@@ -20,7 +21,7 @@ function ProtectedRoute({ children }) {
 
 function App() {
   return (
-    <Router basename={import.meta.env.BASE_URL}>
+    <Router>
       <Routes>
         <Route path="/login" element={
           <GuestRoute><LoginPage /></GuestRoute>
@@ -30,6 +31,9 @@ function App() {
         } />
         <Route path="/dashboard" element={
           <ProtectedRoute><DashboardPage /></ProtectedRoute>
+        } />
+        <Route path="/settings" element={
+          <ProtectedRoute><SettingsPage /></ProtectedRoute>
         } />
 
         {/* Public pages */}

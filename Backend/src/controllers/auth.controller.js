@@ -50,9 +50,11 @@ async function registerUser(req, res) {
     res.status(201).json({
       message: "User Registered Successfully.",
       user: {
-        id: user.id,       // was user._id with MongoDB
+        id: user.id,
+        name: user.name,
         email: user.email,
         role: user.role,
+        location: user.location,
       },
     });
   } catch (err) {
@@ -102,9 +104,11 @@ async function loginUser(req, res) {
     return res.status(200).json({
       message: "User logged in successfully",
       user: {
-        id: user.id,       // was user._id with MongoDB
+        id: user.id,
+        name: user.name,
         email: user.email,
         role: user.role,
+        location: user.location,
       },
     });
   } catch (err) {
