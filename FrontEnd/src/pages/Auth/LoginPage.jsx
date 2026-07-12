@@ -75,7 +75,7 @@ export default function LoginPage() {
                     id="login-email"
                     className="auth-field__input"
                     type="email"
-                    placeholder="name@domain.com"
+                    placeholder="xyz@gmail.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required

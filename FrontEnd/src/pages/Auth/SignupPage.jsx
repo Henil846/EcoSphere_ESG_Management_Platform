@@ -84,7 +84,7 @@ export default function SignupPage() {
                     id="signup-name"
                     className="auth-field__input"
                     type="text"
-                    placeholder="E.g. Julian Vossen"
+                    placeholder="E.g. Henil Patel"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -105,7 +105,7 @@ export default function SignupPage() {
                     id="signup-email"
                     className="auth-field__input"
                     type="email"
-                    placeholder="julian@enterprise.com"
+                    placeholder="xyz@gmail.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required

@@ -5,7 +5,7 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: #ffffff;
+  background: var(--bg-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
@@ -17,11 +17,11 @@
   padding: 24px 48px;
   position: sticky;
   top: 0;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--bg-primary);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 100;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  border-bottom: 1px solid var(--border);
 }
 
 .help-header__brand {
@@ -34,7 +34,7 @@
   font-family: 'Inter', sans-serif;
   font-weight: 700;
   font-size: 20px;
-  color: #0a0a0a;
+  color: var(--text-primary);
   text-decoration: none;
   letter-spacing: -0.3px;
   display: flex;
@@ -50,7 +50,7 @@
 .help-header__logo-icon {
   width: 22px;
   height: 22px;
-  color: #059669;
+  color: var(--accent-emerald);
   flex-shrink: 0;
 }
 
@@ -60,7 +60,7 @@
   font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #059669;
+  color: var(--accent-emerald);
   opacity: 0.8;
 }
 
@@ -73,7 +73,7 @@
 .help-header__link {
   font-size: 14px;
   font-weight: 400;
-  color: #0a0a0a;
+  color: var(--text-primary);
   text-decoration: none;
   letter-spacing: 0.2px;
   transition: opacity 0.2s ease;
@@ -108,12 +108,12 @@
   font-weight: 600;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #059669;
+  color: var(--accent-emerald);
   margin-bottom: 16px;
 }
 
 .help-hero__label svg {
-  color: #059669;
+  color: var(--accent-emerald);
 }
 
 .help-hero__title {
@@ -122,7 +122,7 @@
   font-style: italic;
   font-size: 56px;
   line-height: 1.15;
-  color: #0a0a0a;
+  color: var(--text-primary);
   margin: 0 0 20px 0;
   letter-spacing: -0.5px;
 }
@@ -130,7 +130,7 @@
 .help-hero__desc {
   font-size: 17px;
   line-height: 1.7;
-  color: #666;
+  color: var(--text-secondary);
   max-width: 480px;
   margin: 0 auto;
 }
@@ -151,7 +151,7 @@
 
 .help-card {
   padding: 36px 32px;
-  border: 1px solid #eee;
+  border: 1px solid var(--border);
   border-radius: 16px;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.3s ease,
@@ -162,13 +162,13 @@
 .help-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
-  border-color: rgba(5, 150, 105, 0.2);
+  border-color: var(--accent-emerald);
 }
 
 .help-card__icon {
   width: 44px;
   height: 44px;
-  background: rgba(5, 150, 105, 0.08);
+  background: var(--accent-emerald-bg);
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -184,14 +184,14 @@
 .help-card__icon svg {
   width: 22px;
   height: 22px;
-  color: #059669;
+  color: var(--accent-emerald);
 }
 
 .help-card__title {
   font-family: 'Inter', sans-serif;
   font-size: 16px;
   font-weight: 600;
-  color: #0a0a0a;
+  color: var(--text-primary);
   margin: 0 0 10px 0;
   letter-spacing: -0.2px;
 }
@@ -199,16 +199,16 @@
 .help-card__text {
   font-size: 14px;
   line-height: 1.65;
-  color: #666;
+  color: var(--text-secondary);
   margin: 0;
 }
 
 /* ── FAQ ── */
 .help-faq {
   padding: 80px 48px;
-  background: #fafbfc;
-  border-top: 1px solid #f0f0f0;
-  border-bottom: 1px solid #f0f0f0;
+  background: var(--bg-hero);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .help-faq__inner {
@@ -221,7 +221,7 @@
   font-weight: 400;
   font-style: italic;
   font-size: 36px;
-  color: #0a0a0a;
+  color: var(--text-primary);
   margin: 0 0 48px 0;
   text-align: center;
   letter-spacing: -0.3px;
@@ -234,12 +234,12 @@
 }
 
 .help-faq__item {
-  border-bottom: 1px solid #e8e8e8;
+  border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
 
 .help-faq__item:first-child {
-  border-top: 1px solid #e8e8e8;
+  border-top: 1px solid var(--border);
 }
 
 .help-faq__question {
@@ -247,7 +247,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 15px;
   font-weight: 500;
-  color: #0a0a0a;
+  color: var(--text-primary);
   cursor: pointer;
   list-style: none;
   display: flex;
@@ -263,26 +263,26 @@
 }
 
 .help-faq__question:hover {
-  color: #059669;
+  color: var(--accent-emerald);
 }
 
 .help-faq__chevron {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  color: #999;
+  color: var(--text-muted);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
 }
 
 .help-faq__item[open] .help-faq__chevron {
   transform: rotate(180deg);
-  color: #059669;
+  color: var(--accent-emerald);
 }
 
 .help-faq__answer {
   font-size: 14px;
   line-height: 1.7;
-  color: #555;
+  color: var(--text-secondary);
   padding: 0 0 22px 0;
   margin: 0;
   animation: help-fadein 0.3s ease both;
@@ -307,7 +307,7 @@
   font-weight: 400;
   font-style: italic;
   font-size: 36px;
-  color: #0a0a0a;
+  color: var(--text-primary);
   margin: 0 0 16px 0;
   letter-spacing: -0.3px;
 }
@@ -315,7 +315,7 @@
 .help-contact__text {
   font-size: 15px;
   line-height: 1.7;
-  color: #666;
+  color: var(--text-secondary);
   margin: 0 0 40px 0;
   max-width: 520px;
   margin-left: auto;
@@ -334,13 +334,13 @@
   gap: 10px;
   font-size: 14px;
   font-weight: 500;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .help-contact__channel svg {
   width: 20px;
   height: 20px;
-  color: #059669;
+  color: var(--accent-emerald);
 }
 
 /* ── Footer ── */
@@ -349,7 +349,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 24px 48px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--border);
   margin-top: auto;
 }
 
@@ -359,7 +359,7 @@
   font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .help-footer__links {
@@ -373,13 +373,13 @@
   font-weight: 500;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #888;
+  color: var(--text-muted);
   text-decoration: none;
   transition: color 0.25s ease;
 }
 
 .help-footer__link:hover {
-  color: #059669;
+  color: var(--accent-emerald);
 }
 
 /* ── Responsive ── */
