@@ -9,12 +9,8 @@ const environmentalRoutes = require("./routes/environmental.routes");
 const app = express();
 
 // Middleware
-const allowedOrigins = (process.env.ALLOWED_ORIGINS || "http://localhost:5173")
-  .split(",")
-  .map((o) => o.trim());
-
 app.use(cors({
-  origin: allowedOrigins,
+  origin: true,  // Allow all origins — required for Vercel → Railway connection
   credentials: true,
 }));
 app.use(express.json());
