@@ -5,7 +5,7 @@ const { Op } = require("sequelize"); // Op is for operators like $or
 
 async function registerUser(req, res) {
   try {
-    const { name, email, password, phone, role, location } = req.body;
+    const { name, email, password, phone, role = "Client", location = "Global" } = req.body;
 
     // Mongoose:  userModel.findOne({ $or: [{ phone }, { email }] })
     // Sequelize: User.findOne({ where: { [Op.or]: [...] } })
