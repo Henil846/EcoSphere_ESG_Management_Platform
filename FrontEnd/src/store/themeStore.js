@@ -1,15 +1,12 @@
 import { create } from 'zustand';
 
-const getSystemTheme = () => {
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-};
+
 
 const getInitialTheme = () => {
   if (typeof window === 'undefined') return 'light';
   const stored = localStorage.getItem('ecosphere-theme');
   if (stored === 'dark' || stored === 'light') return stored;
-  return getSystemTheme();
+  return 'light'; // Default to light theme explicitly
 };
 
 const applyTheme = (theme) => {
