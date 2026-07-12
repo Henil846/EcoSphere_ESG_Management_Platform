@@ -1,23 +1,28 @@
 const { Sequelize } = require("sequelize");
 
-// Create Sequelize instance — this is like mongoose.connect() but for MySQL
-const sequelize = new Sequelize(
-  process.env.DB_NAME,     // database name
-  process.env.DB_USER,     // username
-  process.env.DB_PASSWORD, // password
-  {
-    host: process.env.DB_HOST || "localhost",
-    port: process.env.DB_PORT || 3306,
-    dialect: "mysql",
-    logging: false, // set to console.log to see SQL queries
-    pool: {
-      max: 10,       // max number of connections in pool
-      min: 0,        // min number of connections in pool
-      acquire: 30000, // max time (ms) to get a connection before throwing error
-      idle: 10000,    // max time (ms) a connection can be idle before being released
-    },
-  }
-);
+// Railway provides MYSQL_URL automatically when MySQL plugin is attached.
+// Locally we fall back to individual DB_* environment variables.
+const sequelize = process.env.MYSQL_URL
+  ? new Sequelize(process.env.MYSQL_URL, {
+      dialect: "mysql",
+      logging: false,
+      dialectOptions: {
+        ssl: false,
+      },
+      pool: { max: 10, min: 0, acquire: 30000, idle: 10000 },
+    })
+  : new Sequelize(
+      process.env.DB_NAME,
+      process.env.DB_USER,
+      process.env.DB_PASSWORD,
+      {
+        host: process.env.DB_HOST || "localhost",
+        port: process.env.DB_PORT || 3306,
+        dialect: "mysql",
+        logging: false,
+        pool: { max: 10, min: 0, acquire: 30000, idle: 10000 },
+      }
+    );
 
 // Test the connection and sync all models (creates tables if they don't exist)
 async function connectDB() {
