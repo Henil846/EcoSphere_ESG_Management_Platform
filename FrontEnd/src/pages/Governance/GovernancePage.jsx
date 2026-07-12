@@ -1,45 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
 import DashboardLayout from '../../components/DashboardLayout';
 import './Governance.css';
 
-const audits = [
-  { name: 'Annual Sustainability Review', date: 'March 2024', status: 'completed', desc: 'Completed. Score: 98/100. No critical issues found.' },
-  { name: 'Supply Chain Ethics Audit', date: 'In Progress', status: 'progress', desc: 'Underway in SEA region. 45% documentation verified.' },
-  { name: 'Financial Transparency Audit', date: 'Q3 2024', status: 'pending', desc: 'Scheduled for September 15. Preparation begins in August.' },
-];
-
-const issues = [
-  {
-    title: 'Unverified Supplier Source',
-    desc: 'Material sourcing for Project Alpha',
-    risk: 'high',
-    riskLabel: 'High Risk',
-    assigneeInitials: 'MK',
-    assigneeName: 'Marcus K.',
-    action: 'Review',
-  },
-  {
-    title: 'Policy Update Required',
-    desc: 'Data privacy regulation 2.0',
-    risk: 'med',
-    riskLabel: 'Med Risk',
-    assigneeInitials: 'SL',
-    assigneeName: 'Sarah L.',
-    action: 'Update',
-  },
-  {
-    title: 'Minor Disclosure Gap',
-    desc: 'Q1 Regional report footnoting',
-    risk: 'low',
-    riskLabel: 'Low Risk',
-    assigneeInitials: 'AR',
-    assigneeName: 'Alex R.',
-    action: 'Dismiss',
-  },
-];
-
 export default function GovernancePage() {
-  const [activeTab, setActiveTab] = useState('policies');
+  const [activeTab, setActiveTab] = useState('AUDITS');
+  const [genericModal, setGenericModal] = useState({ show: false, title: '', desc: '' });
+
+  const [audits, setAudits] = useState([]);
+
+  const fetchAudits = async () => {
+    try {
+      const response = await axios.get('http://localhost:5000/api/data/governance/audits');
+      setAudits(response.data);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    fetchAudits();
+  }, []);
+
+  const issues = [
+    { title: 'Missing MSDS sheets', severity: 'HIGH', dept: 'Manufacturing', status: 'OPEN' },
+    { title: 'Late vendor disclosure', severity: 'MEDIUM', dept: 'Procurement', status: 'IN REVIEW' },
+  ];
 
   return (
     <DashboardLayout searchPlaceholder="Search audits or policies...">
@@ -52,142 +38,176 @@ export default function GovernancePage() {
         </header>
 
         <div className="gov-tabs">
-          <button 
-            className={`gov-tab ${activeTab === 'policies' ? 'gov-tab--active' : ''}`}
-            onClick={() => setActiveTab('policies')}
-          >
-            Policies
-          </button>
-          <button 
-            className={`gov-tab ${activeTab === 'acknowledgements' ? 'gov-tab--active' : ''}`}
-            onClick={() => setActiveTab('acknowledgements')}
-          >
-            Policy Acknowledgements
-          </button>
-          <button 
-            className={`gov-tab ${activeTab === 'audits' ? 'gov-tab--active' : ''}`}
-            onClick={() => setActiveTab('audits')}
-          >
-            Audits
-          </button>
-          <button 
-            className={`gov-tab ${activeTab === 'issues' ? 'gov-tab--active' : ''}`}
-            onClick={() => setActiveTab('issues')}
-          >
-            Compliance Issues
-          </button>
+          {['POLICIES', 'POLICY ACKNOWLEDGEMENTS', 'AUDITS', 'COMPLIANCE ISSUES'].map(tab => (
+            <button 
+              key={tab}
+              className={`gov-tab ${activeTab === tab ? 'gov-tab--active' : ''}`}
+              onClick={() => setActiveTab(tab)}
+            >
+              {tab}
+            </button>
+          ))}
         </div>
 
-        <div className="gov-grid">
-          {/* Left Column: Timeline */}
-          <div className="gov-timeline-widget">
-            <div className="gov-timeline-header">
-              <h3 className="gov-timeline-title">Audit Timeline</h3>
-              <svg className="gov-timeline-more" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="1"></circle>
-                <circle cx="19" cy="12" r="1"></circle>
-                <circle cx="5" cy="12" r="1"></circle>
-              </svg>
-            </div>
+        {activeTab === 'AUDITS' && (
+          <>
+            <div className="gov-card">
+              <div className="gov-card-actions">
+                <button className="gov-btn gov-btn--primary" onClick={() => setGenericModal({ show: true, title: 'New Audit', desc: 'Schedule or record a new compliance audit.' })}>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  NEW AUDIT
+                </button>
+                <button className="gov-btn gov-btn--outline" onClick={() => alert("Exporting Governance Data...")}>
+                  EXPORT
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+          </div>
 
-            <div className="gov-timeline">
+          <table className="gov-table">
+            <thead>
+              <tr>
+                <th>TITLE</th>
+                <th>DEPARTMENT</th>
+                <th>AUDITOR</th>
+                <th>DATE</th>
+                <th>FINDINGS</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
               {audits.map((audit, idx) => (
-                <div className="gov-timeline-item" key={idx}>
-                  <div className={`gov-timeline-icon gov-timeline-icon--${audit.status}`}>
-                    {audit.status === 'completed' && (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                    )}
-                    {audit.status === 'progress' && (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M5 12h14"></path></svg>
-                    )}
-                    {audit.status === 'pending' && (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><circle cx="12" cy="12" r="10"></circle></svg>
-                    )}
-                  </div>
-                  <div className="gov-timeline-content">
-                    <span className={`gov-timeline-date ${audit.status === 'progress' ? 'gov-timeline-date--active' : ''}`}>
-                      {audit.date}
+                <tr key={idx}>
+                  <td className="gov-td-bold">{audit.title}</td>
+                  <td className="gov-td-muted">{audit.dept}</td>
+                  <td className="gov-td-muted">{audit.auditor}</td>
+                  <td className="gov-td-muted">{audit.date}</td>
+                  <td className="gov-td-muted">{audit.findings}</td>
+                  <td>
+                    <span className={`gov-pill ${audit.status === 'COMPLETED' ? 'gov-pill--blue' : 'gov-pill--gray'}`}>
+                      {audit.status}
                     </span>
-                    <span className="gov-timeline-name">{audit.name}</span>
-                    <p className="gov-timeline-desc">{audit.desc}</p>
-                  </div>
-                </div>
+                  </td>
+                </tr>
               ))}
-            </div>
+            </tbody>
+          </table>
+        </div>
 
-            <button className="gov-timeline-btn">Schedule New Audit</button>
+        <h3 className="gov-issues-kicker">
+          Compliance Issues raised from Audits — severity-tagged, resolution tracked
+        </h3>
+
+        <div className="gov-card gov-card--issues">
+          <table className="gov-table">
+            <thead>
+              <tr>
+                <th>ISSUE</th>
+                <th>SEVERITY</th>
+                <th>DEPARTMENT</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              {issues.map((issue, idx) => (
+                <tr key={idx}>
+                  <td className="gov-td-bold">{issue.title}</td>
+                  <td>
+                    <span className={`gov-pill ${issue.severity === 'HIGH' ? 'gov-pill--blue' : 'gov-pill--gray'}`}>
+                      {issue.severity}
+                    </span>
+                  </td>
+                  <td className="gov-td-muted">{issue.dept}</td>
+                  <td>
+                    <span className={`gov-pill ${issue.status === 'OPEN' ? 'gov-pill--blue' : 'gov-pill--gray'}`}>
+                      {issue.status}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        </>
+        )}
+
+        {activeTab === 'POLICIES' && (
+          <div className="gov-card" style={{ padding: '4rem 2rem', textAlign: 'center', marginTop: '2rem' }}>
+            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Corporate Policies</h3>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Manage, draft, and publish internal governance policies.</p>
+            <button className="gov-btn gov-btn--primary" style={{ margin: '0 auto' }} onClick={() => setGenericModal({ show: true, title: 'Draft Policy', desc: 'Create a new corporate policy document.' })}>DRAFT POLICY</button>
           </div>
+        )}
 
-          {/* Right Column: Issues & Stats */}
-          <div className="gov-issues-wrapper">
-            <div className="gov-issues-card">
-              <div className="gov-issues-header">
-                <h3 className="gov-issues-title">Active Compliance Issues</h3>
-                <span className="gov-badge-critical">4 Critical</span>
-              </div>
-              <table className="gov-table">
-                <thead>
-                  <tr>
-                    <th>Issue Description</th>
-                    <th>Risk Level</th>
-                    <th>Assigned To</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {issues.map((issue, idx) => (
-                    <tr key={idx}>
-                      <td>
-                        <div className="gov-issue-name">{issue.title}</div>
-                        <div className="gov-issue-desc">{issue.desc}</div>
-                      </td>
-                      <td>
-                        <div className={`gov-risk gov-risk--${issue.risk}`}>
-                          <span className="gov-risk-dot"></span>
-                          {issue.riskLabel}
-                        </div>
-                      </td>
-                      <td>
-                        <div className="gov-assignee">
-                          <div className="gov-assignee-avatar">{issue.assigneeInitials}</div>
-                          {issue.assigneeName}
-                        </div>
-                      </td>
-                      <td>
-                        <button className="gov-action-btn">{issue.action}</button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+        {activeTab === 'POLICY ACKNOWLEDGEMENTS' && (
+          <div className="gov-card" style={{ padding: '4rem 2rem', textAlign: 'center', marginTop: '2rem' }}>
+            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Acknowledgements</h3>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Track employee signatures and compliance acknowledgements.</p>
+            <button className="gov-btn gov-btn--outline" style={{ margin: '0 auto' }} onClick={() => alert("Sending reminders...")}>SEND REMINDERS</button>
+          </div>
+        )}
 
-            <div className="gov-stats-grid">
-              <div className="gov-stat-card">
-                <h3 className="gov-stat-title">Board Diversity Score</h3>
-                <div className="gov-stat-value-row">
-                  <span className="gov-stat-value">84%</span>
-                  <span className="gov-stat-meta">+2.4% vs LY</span>
-                </div>
-                <div className="gov-stat-bar-bg">
-                  <div className="gov-stat-bar-fill" style={{ width: '84%' }}></div>
-                </div>
-              </div>
+        {activeTab === 'COMPLIANCE ISSUES' && (
+          <div className="gov-card" style={{ padding: '4rem 2rem', textAlign: 'center', marginTop: '2rem' }}>
+            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>All Compliance Issues</h3>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Centralized tracker for all flagged risks and compliance breaches.</p>
+            <button className="gov-btn gov-btn--primary" style={{ margin: '0 auto' }} onClick={() => setGenericModal({ show: true, title: 'Log Issue', desc: 'Log a new compliance issue manually.' })}>LOG ISSUE</button>
+          </div>
+        )}
 
-              <div className="gov-stat-card">
-                <h3 className="gov-stat-title">Conflict of Interest Disclosures</h3>
-                <div className="gov-stat-value-row">
-                  <span className="gov-stat-value">100%</span>
-                  <span className="gov-stat-meta gov-stat-meta--text">Total Compliance</span>
-                </div>
-                <div className="gov-stat-bar-bg">
-                  <div className="gov-stat-bar-fill" style={{ width: '100%', background: '#10b981' }}></div>
-                </div>
+        <button className="gov-fab" onClick={() => setGenericModal({ show: true, title: 'Quick Action', desc: 'Create a quick governance task.' })}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </button>
+
+      </div>
+
+      {genericModal.show && (
+        <div className="gov-modal-overlay" onClick={() => setGenericModal({ show: false, title: '', desc: '' })}>
+          <div className="gov-modal" onClick={e => e.stopPropagation()}>
+            <button className="gov-modal__close" onClick={() => setGenericModal({ show: false, title: '', desc: '' })}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <h2 className="gov-modal__title">{genericModal.title}</h2>
+            <p className="gov-modal__desc">{genericModal.desc}</p>
+            
+            <div className="gov-modal__form">
+              <div className="gov-modal__field">
+                <label>Title / Identifier</label>
+                <input 
+                  type="text" 
+                  placeholder="Enter details..." 
+                  onChange={(e) => setGenericModal({...genericModal, titleField: e.target.value})} 
+                />
               </div>
+              <div className="gov-modal__field">
+                <label>Notes</label>
+                <input type="text" placeholder="Optional notes..." />
+              </div>
+              <button className="gov-modal__submit" onClick={async () => {
+                try {
+                  if (genericModal.title === 'New Audit') {
+                    const response = await axios.post('http://localhost:5000/api/data/governance/audits', {
+                      title: genericModal.titleField || 'New Audit',
+                      dept: 'General',
+                      date: '2024-01-01',
+                      findings: 0,
+                      status: 'PENDING'
+                    });
+                    setAudits([response.data, ...audits]);
+                  }
+                  alert(`${genericModal.title} successfully recorded!`);
+                  setGenericModal({ show: false, title: '', desc: '', titleField: '' });
+                } catch (err) {
+                  console.error(err);
+                  alert('Error processing request.');
+                }
+              }}>Submit</button>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </DashboardLayout>
   );
 }

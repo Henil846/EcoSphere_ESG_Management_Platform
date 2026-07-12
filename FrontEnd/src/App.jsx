@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import useAuthStore from './store/authStore';
 import LoginPage from './pages/Auth/LoginPage';
 import SignupPage from './pages/Auth/SignupPage';
@@ -25,6 +26,22 @@ function ProtectedRoute({ children }) {
 }
 
 function App() {
+  const fetchProfile = useAuthStore((s) => s.fetchProfile);
+  const [isInitializing, setIsInitializing] = useState(true);
+
+  useEffect(() => {
+    fetchProfile().finally(() => setIsInitializing(false));
+  }, [fetchProfile]);
+
+  if (isInitializing) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: 'var(--bg-secondary)' }}>
+        <div style={{ width: '40px', height: '40px', border: '3px solid var(--border)', borderTopColor: 'var(--primary)', borderRadius: '50%', animation: 'spin 1s linear infinite' }}></div>
+        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+      </div>
+    );
+  }
+
   return (
     <Router>
       <Routes>

@@ -1,334 +1,179 @@
-/* Gamification.css */
 .gam-page {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  padding: 1rem 0;
+  padding-bottom: 4rem;
 }
 
 .gam-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 2rem;
-}
-
-.gam-header-text {
-  max-width: 600px;
+  align-items: center;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 2rem;
 }
 
 .gam-kicker {
   font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--primary);
+  font-weight: 700;
+  color: #2563eb;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   display: block;
 }
 
 .gam-title {
-  font-family: var(--font-heading);
-  font-size: 3.5rem;
-  font-weight: 300;
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  font-weight: 400;
   font-style: italic;
-  margin-bottom: 1rem;
-  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
 }
 
 .gam-score-card {
-  background: var(--bg-alt);
-  border: 1px solid var(--border-light);
-  border-radius: 50px;
-  padding: 0.5rem 1.5rem 0.5rem 0.5rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
+  background: #f3f4f6;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
 }
 
-.gam-score-icon {
-  width: 40px;
-  height: 40px;
+.gam-score-icon-box {
+  width: 32px;
+  height: 32px;
   background: white;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ea580c;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
 }
 
-.dark .gam-score-icon {
-  background: var(--surface);
-}
-
-.gam-score-text {
+.gam-score-info {
   display: flex;
   flex-direction: column;
 }
 
 .gam-score-label {
   font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-weight: 600;
   color: var(--text-secondary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .gam-score-value {
   font-size: 1.1rem;
-  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.gam-score-value strong {
+  font-weight: 700;
 }
 
 /* Tabs */
-.gam-tabs {
+.gam-tabs-group {
   display: flex;
-  gap: 2rem;
-  border-bottom: 1px solid var(--border-light);
+  width: 100%;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  overflow: hidden;
   margin-bottom: 2rem;
 }
 
-.gam-tab {
-  padding: 1rem 0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  background: none;
-  border: none;
-  cursor: pointer;
-  position: relative;
-  transition: color 0.2s;
-}
-
-.gam-tab:hover {
-  color: var(--text-primary);
-}
-
-.gam-tab--active {
-  color: var(--text-primary);
-}
-
-.gam-tab--active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: var(--text-primary);
-}
-
-/* Layout */
-.gam-grid {
-  display: grid;
-  grid-template-columns: 1fr 350px;
-  gap: 3rem;
-}
-
-@media (max-width: 1024px) {
-  .gam-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Active Challenges */
-.gam-section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
-}
-
-.gam-section-title {
-  font-size: 1.1rem;
-  font-weight: 500;
-}
-
-.gam-nav-btns {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.gam-nav-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 4px;
-  border: 1px solid var(--border-light);
+.gam-tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 1.25rem 0;
   background: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border: none;
+  border-right: 1px solid var(--border-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
-.dark .gam-nav-btn {
-  background: var(--surface);
+.gam-tab-item:last-child {
+  border-right: none;
 }
 
-.gam-nav-btn:hover {
-  background: var(--bg-alt);
+.gam-tab-item--active {
+  background: #2563eb;
+  color: white;
 }
 
-.gam-challenges-row {
+/* Actions */
+.gam-actions {
+  margin-bottom: 2rem;
+}
+
+.gam-btn-primary {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.gam-btn-primary:hover {
+  background: #1d4ed8;
+}
+
+/* Subtabs */
+.gam-subtabs-group {
   display: flex;
-  gap: 1.5rem;
-  overflow-x: auto;
-  padding-bottom: 1rem;
-  scrollbar-width: none;
+  width: 100%;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 3rem;
 }
-.gam-challenges-row::-webkit-scrollbar {
-  display: none;
+
+.gam-subtab-item {
+  flex: 1;
+  text-align: center;
+  padding: 1rem 0;
+  background: white;
+  border: none;
+  border-right: 1px solid var(--border-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gam-subtab-item:last-child {
+  border-right: none;
+}
+
+.gam-subtab-item--active {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+/* Challenges Grid */
+.gam-challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
 }
 
 .gam-challenge-card {
-  min-width: 300px;
-  background: var(--bg-alt);
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-}
-
-.dark .gam-challenge-card {
-  background: var(--surface);
-}
-
-.gam-challenge-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1.5rem;
-}
-
-.gam-challenge-icon {
-  color: #ea580c;
-}
-
-.gam-challenge-badge {
-  background: var(--border-light);
-  color: var(--text-secondary);
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-}
-
-.gam-challenge-title {
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-}
-
-.gam-challenge-desc {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin-bottom: 2rem;
-  flex-grow: 1;
-}
-
-.gam-progress-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.gam-progress-bg {
-  width: 100%;
-  height: 4px;
-  background: var(--border-light);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.gam-progress-fill {
-  height: 100%;
-  background: #ea580c;
-  border-radius: 2px;
-}
-
-/* Badges */
-.gam-badges-wrapper {
-  margin-top: 3rem;
-}
-
-.gam-view-all {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
-  text-decoration: none;
-}
-.gam-view-all:hover {
-  color: var(--text-primary);
-}
-
-.gam-badges-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 1.5rem;
-}
-
-.gam-badge-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-}
-
-.gam-badge-icon-box {
-  width: 90px;
-  height: 90px;
-  border: 1px solid var(--border-light);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: white;
-  transition: transform 0.2s;
-}
-
-.dark .gam-badge-icon-box {
-  background: var(--surface);
-}
-
-.gam-badge-card:hover .gam-badge-icon-box:not(.gam-badge-icon-box--locked) {
-  transform: translateY(-5px);
-  border-color: var(--primary);
-}
-
-.gam-badge-icon-box--locked {
-  border-style: dashed;
-  background: var(--bg-alt);
-  color: var(--text-secondary);
-}
-
-.gam-badge-name {
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  text-align: center;
-}
-
-.gam-badge-card--locked .gam-badge-name {
-  color: var(--text-secondary);
-}
-
-/* Leaderboard */
-.gam-leaderboard {
   background: white;
   border: 1px solid var(--border-light);
   border-radius: 12px;
@@ -337,115 +182,348 @@
   flex-direction: column;
 }
 
-.text-orange {
-  color: #ea580c !important;
-}
-
-.dark .gam-leaderboard {
-  background: var(--surface);
-}
-
-.gam-leaderboard-header {
+.gam-card-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 2rem;
-  font-style: italic;
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
 }
 
-.gam-lb-list {
+.gam-card-icon {
+  display: flex;
+  color: var(--text-primary);
+}
+
+.gam-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.gam-card-meta {
   display: flex;
   flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 2rem;
 }
 
-.gam-lb-item {
+.gam-status-pill {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 2.5rem;
+}
+
+.gam-status-pill--active {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #93c5fd;
+}
+
+.gam-status-pill--draft {
+  background: #f3f4f6;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.gam-btn-join {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  width: 100%;
+  margin-top: auto;
+}
+
+.gam-btn-join:hover {
+  background: #1d4ed8;
+}
+
+/* Bottom Grid Widgets */
+.gam-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.gam-widget {
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 2.5rem;
+}
+
+.gam-widget-header {
   display: flex;
   align-items: center;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--border-light);
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.gam-widget-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Badges Grid */
+.gam-badge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
-.gam-lb-item:last-child {
+.gam-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  background: white;
+}
+
+.gam-badge-icon {
+  display: flex;
+  color: var(--text-primary);
+}
+
+.gam-badge-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-primary);
+}
+
+.gam-badge-item--active {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.gam-badge-item--active .gam-badge-icon,
+.gam-badge-item--active .gam-badge-name {
+  color: #2563eb;
+}
+
+/* Leaderboard */
+.gam-lb-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gam-lb-table th, .gam-lb-table td {
+  padding: 1rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.gam-lb-table th {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.gam-lb-table th:last-child,
+.gam-lb-table td:last-child {
+  text-align: right;
+}
+
+.gam-lb-table tr:last-child td {
   border-bottom: none;
 }
 
-.gam-lb-item--active {
-  border: 1px solid #ea580c;
-  border-radius: 8px;
-  padding: 1rem;
-  background: rgba(234, 88, 12, 0.05);
-  margin: 0.5rem -1rem;
-}
-
-.gam-lb-rank {
-  font-size: 0.85rem;
-  font-weight: 600;
+.gam-lb-rank-col {
+  width: 50px;
+  font-weight: 700;
   color: var(--text-secondary);
-  width: 20px;
 }
 
-.gam-lb-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--bg-alt);
+.gam-lb-rank-1 {
+  color: #2563eb;
+}
+
+.gam-lb-name-col {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.gam-lb-xp-col {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+/* Dark mode tweaks */
+.dark .gam-tab-item,
+.dark .gam-subtab-item,
+.dark .gam-challenge-card,
+.dark .gam-widget,
+.dark .gam-badge-item,
+.dark .gam-score-card {
+  background: var(--bg-primary);
+}
+
+.dark .gam-tab-item--active {
+  background: #2563eb;
+}
+
+.dark .gam-subtab-item--active {
+  background: var(--bg-secondary);
+}
+
+.dark .gam-status-pill--draft {
+  background: var(--bg-primary);
+}
+
+.dark .gam-score-icon-box {
+  background: var(--bg-secondary);
+}
+
+@media (max-width: 1024px) {
+  .gam-challenges-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gam-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .gam-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .gam-tabs-group,
+  .gam-subtabs-group {
+    flex-direction: column;
+  }
+  .gam-tab-item,
+  .gam-subtab-item {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .gam-challenges-grid {
+    grid-template-columns: 1fr;
+  }
+  .gam-badge-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Modal Styles */
+.gam-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 999;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
 }
 
-.gam-lb-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.gam-modal {
+  background: var(--bg-primary);
+  width: 90%;
+  max-width: 500px;
+  border-radius: 8px;
+  padding: 3rem;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  border: 1px solid var(--border);
 }
 
-.gam-lb-info {
-  flex-grow: 1;
+.gam-modal__close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.gam-modal__close:hover {
+  color: var(--text-primary);
+}
+
+.gam-modal__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.gam-modal__desc {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.gam-modal__form {
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
 }
 
-.gam-lb-name {
-  font-weight: 600;
-  font-size: 0.95rem;
+.gam-modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
-.gam-lb-dept {
-  font-size: 0.65rem;
+.gam-modal__field label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary);
+  letter-spacing: 1px;
 }
 
-.gam-lb-pts {
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.gam-lb-item--active .gam-lb-pts {
-  color: #ea580c;
-}
-
-.gam-lb-btn {
-  width: 100%;
-  padding: 0.75rem;
-  margin-top: 1.5rem;
-  background: none;
+.gam-modal__field input {
+  padding: 0.75rem 1rem;
   border: 1px solid var(--border-light);
   border-radius: 4px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: all 0.2s;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 0.95rem;
 }
 
-.gam-lb-btn:hover {
-  background: var(--bg-alt);
+.gam-modal__field input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.gam-modal__submit {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 1rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+.gam-modal__submit:hover {
+  background: #1d4ed8;
 }

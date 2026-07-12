@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ecosphere-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
+      # NOTE: In Render dashboard, you MUST add your MySQL database credentials:
+      # DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, DB_PORT
+      
+  - type: web
+    name: ecosphere-frontend
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://ecosphere-backend.onrender.com

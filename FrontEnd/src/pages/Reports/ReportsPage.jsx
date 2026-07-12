@@ -2,56 +2,32 @@ import React, { useState } from 'react';
 import DashboardLayout from '../../components/DashboardLayout';
 import './Reports.css';
 
-const reportCards = [
-  {
-    kicker: 'QUARTERLY DISCLOSURE',
-    title: 'Q3 Carbon Footprint',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="18" y="3" width="4" height="18"/><rect x="10" y="8" width="4" height="13"/><rect x="2" y="13" width="4" height="8"/>
-      </svg>
-    ),
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=400&h=200'
+const reportTypes = [
+  { 
+    title: 'Environmental Report', 
+    desc: 'Emissions, goals, vendor & product breakdown',
+    icon: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
   },
-  {
-    kicker: 'COMPLIANCE',
-    title: 'Social Equity Audit',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
-      </svg>
-    ),
-    image: 'https://images.unsplash.com/photo-1543286386-2e659306cd6c?auto=format&fit=crop&q=80&w=400&h=200'
+  { 
+    title: 'Social Report', 
+    desc: 'Diversity, CSR participation, training completion',
+    icon: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
   },
-  {
-    kicker: 'GOVERNANCE',
-    title: 'Board Oversight 2024',
-    icon: (
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m10 13 4 4"/><path d="m14 13-4 4"/>
-      </svg>
-    ),
-    image: 'https://images.unsplash.com/photo-1518186285589-2f7649de83e0?auto=format&fit=crop&q=80&w=400&h=200'
+  { 
+    title: 'Governance Report', 
+    desc: 'Policies, audits, compliance & risk summary',
+    icon: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="10" width="16" height="12" rx="2" ry="2"/><path d="M12 10V2"/><path d="M8 2h8"/><path d="M8 6h8"/></svg>
+  },
+  { 
+    title: 'ESG Summary', 
+    desc: 'Executive overview: all 4 scores + dept comparison',
+    icon: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
   }
 ];
 
-const targetMetrics = [
-  { id: 'carbon', label: 'Carbon Intensity', active: true },
-  { id: 'water', label: 'Water Scarcity Impact', active: false },
-  { id: 'dei', label: 'DEI Ratio', active: false },
-  { id: 'board', label: 'Board Independence', active: false },
-  { id: 'waste', label: 'Waste Diversion', active: false }
-];
-
 export default function ReportsPage() {
-  const [activeTab, setActiveTab] = useState('summary');
-  const [metrics, setMetrics] = useState(targetMetrics);
-  const [includeRawData, setIncludeRawData] = useState(false);
-  const [vendorComparison, setVendorComparison] = useState(true);
-
-  const toggleMetric = (id) => {
-    setMetrics(metrics.map(m => m.id === id ? { ...m, active: !m.active } : m));
-  };
+  const [activeTab, setActiveTab] = useState('ESG SUMMARY');
+  const [genericModal, setGenericModal] = useState({ show: false, title: '', desc: '' });
 
   return (
     <DashboardLayout searchPlaceholder="Search reports, metrics, or tag">
@@ -59,115 +35,93 @@ export default function ReportsPage() {
         <header className="rep-header">
           <h1 className="rep-title">Reports</h1>
           <p className="rep-subtitle">
-            Comprehensive auditing of Enterprise ESG performance metrics, carbon footprints, and
-            social impact disclosures for fiscal year 2024.
+            Comprehensive auditing of Enterprise ESG performance metrics, carbon footprints, and social impact disclosures for fiscal year 2024.
           </p>
         </header>
 
-        <div className="rep-tabs">
-          <button className={`rep-tab ${activeTab === 'summary' ? 'rep-tab--active' : ''}`} onClick={() => setActiveTab('summary')}>ESG Summary</button>
-          <button className={`rep-tab ${activeTab === 'env' ? 'rep-tab--active' : ''}`} onClick={() => setActiveTab('env')}>Environmental</button>
-          <button className={`rep-tab ${activeTab === 'soc' ? 'rep-tab--active' : ''}`} onClick={() => setActiveTab('soc')}>Social</button>
-          <button className={`rep-tab ${activeTab === 'gov' ? 'rep-tab--active' : ''}`} onClick={() => setActiveTab('gov')}>Governance</button>
-          <button className={`rep-tab ${activeTab === 'custom' ? 'rep-tab--active' : ''}`} onClick={() => setActiveTab('custom')}>Custom Builder</button>
-        </div>
-
-        <div className="rep-cards-grid">
-          {reportCards.map((card, idx) => (
-            <div className="rep-card" key={idx}>
-              <div className="rep-card-top">
-                <span className="rep-card-kicker">{card.kicker}</span>
-                <span className="rep-card-icon">{card.icon}</span>
-              </div>
-              <h3 className="rep-card-title">{card.title}</h3>
-              <div className="rep-card-img-wrapper">
-                {/* Using generic placeholders to represent the charts from mockup */}
-                <img src={card.image} alt={card.title} className="rep-card-img" />
-              </div>
-              <div className="rep-card-actions">
-                <button className="rep-action-btn">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                  PDF
-                </button>
-                <button className="rep-action-btn">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-                  CSV
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="rep-builder-box">
-          <div className="rep-builder-left">
-            <h2 className="rep-builder-title">Custom Builder</h2>
-            <p className="rep-builder-desc">
-              Generate bespoke audit documentation by selecting specific parameters, date
-              ranges, and entity nodes across your global supply chain.
-            </p>
-            
-            <div className="rep-toggle-row">
-              <span className="rep-toggle-label">Include Raw Data</span>
-              <label className="rep-toggle">
-                <input type="checkbox" checked={includeRawData} onChange={(e) => setIncludeRawData(e.target.checked)} />
-                <span className="rep-slider"></span>
-              </label>
-            </div>
-            
-            <div className="rep-toggle-row">
-              <span className="rep-toggle-label">Vendor Comparison</span>
-              <label className="rep-toggle">
-                <input type="checkbox" checked={vendorComparison} onChange={(e) => setVendorComparison(e.target.checked)} />
-                <span className="rep-slider"></span>
-              </label>
-            </div>
+        <div className="rep-tabs-container">
+          <div className="rep-tabs">
+            {['ENVIRONMENTAL', 'SOCIAL', 'GOVERNANCE', 'ESG SUMMARY', 'CUSTOM BUILDER'].map(tab => (
+              <button 
+                key={tab}
+                className={`rep-tab ${activeTab === tab ? 'rep-tab--active' : ''}`}
+                onClick={() => setActiveTab(tab)}
+              >
+                {tab}
+              </button>
+            ))}
           </div>
-          
-          <div className="rep-builder-right">
-            <div className="rep-form-row">
-              <div className="rep-form-group">
-                <span className="rep-form-label">Report Entity</span>
-                <select className="rep-select">
-                  <option>Global Enterprise Ope</option>
-                  <option>North America Region</option>
-                  <option>EMEA Region</option>
-                  <option>APAC Region</option>
-                </select>
+        </div>
+
+        {activeTab === 'ESG SUMMARY' && (
+          <div className="rep-grid">
+            {reportTypes.map((rep, idx) => (
+              <div className="rep-card" key={idx}>
+                <div className="rep-card-icon">{rep.icon}</div>
+                <h3 className="rep-card-title"><i>{rep.title}</i></h3>
+                <p className="rep-card-desc">{rep.desc}</p>
+                <button className="rep-card-btn" onClick={() => alert(`Generating ${rep.title}...`)}>GENERATE</button>
               </div>
-              <div className="rep-form-group">
-                <span className="rep-form-label">Time Period</span>
-                <div className="rep-date-inputs">
-                  <input type="date" className="rep-input" defaultValue="2024-01-01" />
-                  <span>to</span>
-                  <input type="date" className="rep-input" defaultValue="2024-12-31" />
+            ))}
+          </div>
+        )}
+
+        {activeTab === 'CUSTOM BUILDER' && (
+          <div className="rep-builder-card">
+            <div className="rep-builder-header">
+              <svg className="rep-builder-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83m13.79-4l-5.74 9.94"/></svg>
+              <h2 className="rep-builder-title"><i>Custom Report Builder: Filters</i></h2>
+            </div>
+
+            <div className="rep-filters-row">
+              {['Date Range', 'Department', 'Module', 'Employee', 'Challenge', 'ESG Category'].map((filter, idx) => (
+                <div className="rep-filter-select" key={idx} onClick={() => alert(`Opening ${filter} filter options`)}>
+                  <span>{filter}</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                 </div>
-              </div>
+              ))}
             </div>
 
-            <div className="rep-form-group" style={{ marginBottom: '2rem' }}>
-              <span className="rep-form-label">Target Metrics</span>
-              <div className="rep-pills">
-                {metrics.map(metric => (
-                  <button 
-                    key={metric.id}
-                    className={`rep-pill ${metric.active ? 'rep-pill--active' : ''}`}
-                    onClick={() => toggleMetric(metric.id)}
-                  >
-                    {metric.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <hr className="rep-divider" />
 
-            <button className="rep-build-btn">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-              Generate Intelligence Report
-            </button>
+            <div className="rep-builder-actions">
+              <button className="rep-btn rep-btn--blue" onClick={() => setGenericModal({ show: true, title: 'Run Report', desc: 'Configure and run this custom report.' })}>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none"><path d="M5 3l14 9-14 9V3z"/></svg>
+                RUN REPORT
+              </button>
+              <button className="rep-btn rep-btn--white" onClick={() => alert("Exporting to PDF...")}>EXPORT: PDF</button>
+              <button className="rep-btn rep-btn--white" onClick={() => alert("Exporting to EXCEL...")}>EXPORT: EXCEL</button>
+              <button className="rep-btn rep-btn--white" onClick={() => alert("Exporting to CSV...")}>EXPORT: CSV</button>
+            </div>
           </div>
-        </div>
+        )}
+
+        {activeTab === 'ENVIRONMENTAL' && (
+          <div className="rep-card" style={{ padding: '4rem 2rem', textAlign: 'center', marginTop: '2rem' }}>
+            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Environmental Analytics</h3>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Detailed scopes, carbon offsets, and emissions data.</p>
+            <button className="rep-btn rep-btn--blue" style={{ margin: '0 auto' }} onClick={() => setGenericModal({ show: true, title: 'Generate E-Report', desc: 'Generate a comprehensive environmental report.' })}>GENERATE REPORT</button>
+          </div>
+        )}
+
+        {activeTab === 'SOCIAL' && (
+          <div className="rep-card" style={{ padding: '4rem 2rem', textAlign: 'center', marginTop: '2rem' }}>
+            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Social Analytics</h3>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Detailed breakdown of CSR initiatives and diversity.</p>
+            <button className="rep-btn rep-btn--blue" style={{ margin: '0 auto' }} onClick={() => setGenericModal({ show: true, title: 'Generate S-Report', desc: 'Generate a comprehensive social report.' })}>GENERATE REPORT</button>
+          </div>
+        )}
+
+        {activeTab === 'GOVERNANCE' && (
+          <div className="rep-card" style={{ padding: '4rem 2rem', textAlign: 'center', marginTop: '2rem' }}>
+            <h3 style={{ color: 'var(--text-primary)', marginBottom: '1rem' }}>Governance Analytics</h3>
+            <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>Audit summaries, policies, and transparency metrics.</p>
+            <button className="rep-btn rep-btn--blue" style={{ margin: '0 auto' }} onClick={() => setGenericModal({ show: true, title: 'Generate G-Report', desc: 'Generate a comprehensive governance report.' })}>GENERATE REPORT</button>
+          </div>
+        )}
 
       </div>
-      
+
       <footer className="rep-footer">
         <div className="rep-footer-brand">
           <div className="rep-footer-logo">EcoSphere</div>
@@ -180,6 +134,33 @@ export default function ReportsPage() {
           <a href="#" className="rep-footer-link">Support</a>
         </div>
       </footer>
+
+      {genericModal.show && (
+        <div className="rep-modal-overlay" onClick={() => setGenericModal({ show: false, title: '', desc: '' })}>
+          <div className="rep-modal" onClick={e => e.stopPropagation()}>
+            <button className="rep-modal__close" onClick={() => setGenericModal({ show: false, title: '', desc: '' })}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <h2 className="rep-modal__title">{genericModal.title}</h2>
+            <p className="rep-modal__desc">{genericModal.desc}</p>
+            
+            <div className="rep-modal__form">
+              <div className="rep-modal__field">
+                <label>Report Name</label>
+                <input type="text" placeholder="Enter report name..." />
+              </div>
+              <div className="rep-modal__field">
+                <label>Date Range</label>
+                <input type="text" placeholder="e.g. Q1-Q4 2024" />
+              </div>
+              <button className="rep-modal__submit" onClick={() => {
+                alert(`${genericModal.title} processed successfully!`);
+                setGenericModal({ show: false, title: '', desc: '' });
+              }}>Submit</button>
+            </div>
+          </div>
+        </div>
+      )}
     </DashboardLayout>
   );
 }

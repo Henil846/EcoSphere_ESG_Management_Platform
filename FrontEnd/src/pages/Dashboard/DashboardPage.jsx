@@ -1,301 +1,253 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import axios from 'axios';
+import { Link, useNavigate } from 'react-router-dom';
 import DashboardLayout from '../../components/DashboardLayout';
 import './Dashboard.css';
 
 const statCards = [
-  { icon: <><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></>, label: 'Environmental Score', value: '82.4', change: '+2.4%', up: true },
-  { icon: <><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>, label: 'Social Score', value: '76.1', change: '-0.8%', up: false },
-  { icon: <><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></>, label: 'Governance Score', value: '94.8', change: '+1.2%', up: true },
-  { icon: <><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></>, label: 'Overall ESG Score', value: '84.4', change: '+0.5%', up: true },
+  { 
+    icon: <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>, 
+    label: 'ENVIRONMENTAL SCORE', 
+    value: '82', 
+    change: '+ 2.4 %', 
+    barColor: 'blue',
+    pct: '82%'
+  },
+  { 
+    icon: <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>, 
+    label: 'SOCIAL SCORE', 
+    value: '74', 
+    change: '- 0.8 %', 
+    barColor: 'blue',
+    pct: '74%'
+  },
+  { 
+    icon: <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><rect x="4" y="10" width="16" height="12" rx="2" ry="2"/><path d="M12 10V2"/><path d="M8 2h8"/><path d="M8 6h8"/></svg>, 
+    label: 'GOVERNANCE SCORE', 
+    value: '88', 
+    change: '+ 1.2 %', 
+    barColor: 'gray',
+    pct: '88%'
+  },
+  { 
+    icon: <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>, 
+    label: 'OVERALL ESG SCORE', 
+    value: '81', 
+    change: '+ 0.5 %', 
+    barColor: 'blue',
+    pct: '81%'
+  },
 ];
 
-const deptCompliance = [
-  { name: 'Operations', value: 98, color: '#2563eb' },
-  { name: 'Logistics', value: 84, color: '#2563eb' },
-  { name: 'Manufacturing', value: 72, color: '#2563eb' },
-  { name: 'Research & Dev', value: 91, color: '#2563eb' },
-];
-
-const recentActivities = [
-  { icon: 'check', action: 'Q3 Environmental Audit Verified', meta: '2 hours ago • Systems Admin' },
-  { icon: 'alert', action: 'Carbon Spike Detected - Region 4', meta: '5 hours ago • IoT Monitor' },
-  { icon: 'user', action: 'New Social Impact Partner Added', meta: 'Yesterday • ESG Director' },
-];
-
-const chartPoints = [
-  { x: 0, y: 65 }, { x: 1, y: 58 }, { x: 2, y: 62 }, { x: 3, y: 55 },
-  { x: 4, y: 48 }, { x: 5, y: 52 }, { x: 6, y: 45 }, { x: 7, y: 38 },
-  { x: 8, y: 55 }, { x: 9, y: 68 }, { x: 10, y: 62 }, { x: 11, y: 58 },
+const recentActivity = [
+  {
+    icon: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2563eb" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>,
+    text: "Priya completed 'Zero Waste Week'"
+  },
+  {
+    icon: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4b5563" strokeWidth="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>,
+    text: "Action required: Compliance issue in Logistics"
+  },
+  {
+    icon: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2563eb" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>,
+    text: "42 new Carbon Transactions logged"
+  },
+  {
+    icon: <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#4b5563" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>,
+    text: "R&D acknowledged Anti-Corruption Policy"
+  }
 ];
 
 function EmissionChart() {
-  const w = 460, h = 180, px = 40, py = 20;
+  const w = 500, h = 200, px = 20, py = 20;
   const cw = w - px * 2, ch = h - py * 2;
-  const maxY = 80;
-  const pts = chartPoints.map((p, i) => ({
-    x: px + (i / 11) * cw,
-    y: py + ((maxY - p.y) / maxY) * ch,
-  }));
+  
+  // Custom curve path for mockup representation
+  const d = `M ${px} ${py + ch - 10} C ${px+50} ${py+ch/2}, ${px+80} ${py+ch/2}, ${px+100} ${py+ch} C ${px+150} ${py+ch}, ${px+180} ${py+20}, ${px+220} ${py+20} C ${px+260} ${py+20}, ${px+280} ${py+ch-10}, ${px+320} ${py+ch-10} C ${px+340} ${py+ch-10}, ${px+360} ${py}, ${px+380} ${py} C ${px+390} ${py}, ${px+410} ${py+ch/1.5}, ${px+cw} ${py+ch/1.5}`;
 
-  let d = `M ${pts[0].x} ${pts[0].y}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const cx1 = pts[i].x + (pts[i + 1].x - pts[i].x) / 3;
-    const cx2 = pts[i + 1].x - (pts[i + 1].x - pts[i].x) / 3;
-    d += ` C ${cx1} ${pts[i].y}, ${cx2} ${pts[i + 1].y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
-  }
-
-  const fillD = d + ` L ${pts[pts.length - 1].x} ${h - py} L ${pts[0].x} ${h - py} Z`;
-  const months = ['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov'];
+  const months = ['JAN', 'MAR', 'MAY', 'JUL', 'SEP', 'NOV'];
 
   return (
-    <svg viewBox={`0 0 ${w} ${h + 24}`} className="dash-chart-svg">
-      <defs>
-        <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#2563eb" stopOpacity="0.15"/>
-          <stop offset="100%" stopColor="#2563eb" stopOpacity="0"/>
-        </linearGradient>
-      </defs>
-      <path d={fillD} fill="url(#chartGrad)"/>
-      <path d={d} fill="none" stroke="#2563eb" strokeWidth="2.5" strokeLinecap="round"/>
-      {months.map((m, i) => (
-        <text key={m} x={px + (i * 2 / 10) * cw} y={h + 14} textAnchor="middle" className="dash-chart-label">{m}</text>
-      ))}
+    <svg viewBox={`0 0 ${w} ${h}`} className="dash-chart-svg">
+      <path d={d} fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" />
+      {/* Decorative vertical dashes from mockup */}
+      <line x1={px+50} y1={py+ch/2 + 20} x2={px+50} y2={py+ch/2 + 30} stroke="#2563eb" strokeWidth="2" strokeLinecap="round"/>
+      <line x1={px+150} y1={py+ch - 10} x2={px+150} y2={py+ch} stroke="#2563eb" strokeWidth="2" strokeLinecap="round"/>
+      <line x1={px+250} y1={py+40} x2={px+250} y2={py+50} stroke="#2563eb" strokeWidth="2" strokeLinecap="round"/>
+      <line x1={px+350} y1={py+60} x2={px+350} y2={py+70} stroke="#2563eb" strokeWidth="2" strokeLinecap="round"/>
+      <line x1={px+450} y1={py+30} x2={px+450} y2={py+40} stroke="#2563eb" strokeWidth="2" strokeLinecap="round"/>
+      
+      <div className="dash-chart-labels" style={{position:'absolute', bottom:0, left:0, width:'100%', display:'flex', justifyContent:'space-between', padding:'0 20px', boxSizing:'border-box'}}>
+        {months.map(m => (
+          <span key={m} style={{fontSize:'0.65rem', color:'#9ca3af', fontWeight:600}}>{m}</span>
+        ))}
+      </div>
     </svg>
   );
 }
 
 export default function DashboardPage() {
-  const [activeModal, setActiveModal] = useState(null);
-  const [uploadFile, setUploadFile] = useState(null);
-  const [uploadSuccess, setUploadSuccess] = useState(false);
-  const [exportFormat, setExportFormat] = useState('pdf');
-
-  const handleUpload = () => {
-    if (!uploadFile) return;
-    setUploadSuccess(true);
-    setTimeout(() => {
-      setUploadSuccess(false);
-      setUploadFile(null);
-      setActiveModal(null);
-    }, 2000);
-  };
-
-  const handleExport = () => {
-    const link = document.createElement('a');
-    link.href = '#';
-    link.download = `EcoSphere_ESG_Report.${exportFormat}`;
-    setActiveModal(null);
-  };
+  const navigate = useNavigate();
+  const [showModal, setShowModal] = useState(false);
 
   return (
-    <DashboardLayout>
-      <div className="dash-content">
-        <div className="dash-content__header">
-          <h1 className="dash-content__title">Dashboard.</h1>
-          <p className="dash-content__subtitle">Executive ESG Overview</p>
-        </div>
+    <DashboardLayout searchPlaceholder="Search ESG data...">
+      <div className="dash-page">
+        <header className="dash-header">
+          <h1 className="dash-title">Dashboard.</h1>
+          <p className="dash-subtitle">EXECUTIVE ESG OVERVIEW</p>
+        </header>
 
-        <div className="dash-stats">
-          {statCards.map((stat, i) => (
-            <div key={i} className="dash-stat">
-              <div className="dash-stat__top">
-                <svg className="dash-stat__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  {stat.icon}
-                </svg>
-                <span className={`dash-stat__change ${stat.up ? 'dash-stat__change--up' : 'dash-stat__change--down'}`}>
-                  {stat.change}
-                </span>
+        <div className="dash-stats-grid">
+          {statCards.map((card, idx) => (
+            <div className="dash-stat-card" key={idx}>
+              <div className="dash-stat-top">
+                <span className="dash-stat-icon">{card.icon}</span>
+                <span className="dash-stat-change">{card.change}</span>
               </div>
-              <span className="dash-stat__label">{stat.label}</span>
-              <div className="dash-stat__value-row">
-                <span className="dash-stat__value">{stat.value}</span>
-                <span className="dash-stat__unit">/100</span>
+              <div className="dash-stat-label">{card.label}</div>
+              <div className="dash-stat-val">
+                <span className="dash-stat-score">{card.value}</span>
+                <span className="dash-stat-base"> / 100</span>
               </div>
-              <div className="dash-stat__divider" />
+              <div className="dash-stat-bar-bg">
+                <div className={`dash-stat-bar-fill ${card.barColor === 'gray' ? 'dash-stat-bar-fill--gray' : 'dash-stat-bar-fill--blue'}`} style={{ width: card.pct }}></div>
+              </div>
             </div>
           ))}
         </div>
 
         <div className="dash-mid-grid">
-          <div className="dash-card dash-card--chart">
-            <div className="dash-card__header">
-              <div>
-                <h3 className="dash-card__title">Carbon Emission Trend</h3>
-                <p className="dash-card__desc">Metric tons of CO2e per fiscal month</p>
+          <div className="dash-card">
+            <div className="dash-card-header">
+              <div className="dash-card-info">
+                <h3 className="dash-card-title">Emissions Trend (12 mo)</h3>
+                <p className="dash-card-desc">Metric tons of CO2e per fiscal month</p>
               </div>
-              <span className="dash-card__filter">Last 12 Months ▾</span>
+              <div className="dash-card-filter">
+                <span>LAST 12 MONTHS</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
             </div>
-            <EmissionChart />
+            <div className="dash-chart-wrapper">
+              <EmissionChart />
+            </div>
           </div>
 
-          <div className="dash-card dash-card--actions">
-            <h3 className="dash-card__title">Quick Actions</h3>
-            <p className="dash-card__desc">Expedite reporting and compliance reviews.</p>
-            <div className="dash-actions">
-              <button className="dash-action dash-action--primary" onClick={() => setActiveModal('upload')}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                Upload Data
-              </button>
-              <button className="dash-action" onClick={() => setActiveModal('audit')}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                Review Audit
-              </button>
-              <button className="dash-action" onClick={() => setActiveModal('export')}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                Export Report
-              </button>
+          <div className="dash-card dash-card--relative">
+            <h3 className="dash-card-title">Department ESG Ranking</h3>
+            <div className="dash-ranking-content">
+              {/* Mockup shows a blank area here with labels at bottom */}
+              <div className="dash-ranking-labels">
+                <span>SALE</span>
+                <span>MFG</span>
+                <span>LOGI</span>
+                <span>CORP</span>
+                <span>R&D</span>
+              </div>
             </div>
+            
+            <button className="dash-fab" onClick={() => setShowModal(true)}>
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
           </div>
         </div>
 
         <div className="dash-bottom-grid">
           <div className="dash-card">
-            <h3 className="dash-card__title">Department ESG Compliance</h3>
-            <div className="dash-dept-list">
-              {deptCompliance.map((dept, i) => (
-                <div key={i} className="dash-dept">
-                  <div className="dash-dept__header">
-                    <span className="dash-dept__name">{dept.name}</span>
-                    <span className="dash-dept__pct">{dept.value}%</span>
-                  </div>
-                  <div className="dash-dept__bar-bg">
-                    <div className="dash-dept__bar-fill" style={{ width: `${dept.value}%` }} />
-                  </div>
+            <div className="dash-card-title-row">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2563eb" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <h3 className="dash-card-title">Recent Activity</h3>
+            </div>
+            <div className="dash-activity-list">
+              {recentActivity.map((act, idx) => (
+                <div className="dash-activity-item" key={idx}>
+                  <div className="dash-activity-icon">{act.icon}</div>
+                  <span className="dash-activity-text">{act.text}</span>
                 </div>
               ))}
             </div>
           </div>
 
           <div className="dash-card">
-            <div className="dash-card__header">
-              <h3 className="dash-card__title">Recent Activities</h3>
-              <span className="dash-card__link">View All</span>
+            <div className="dash-card-title-row">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#2563eb" strokeWidth="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <h3 className="dash-card-title">Quick Actions</h3>
             </div>
-            <div className="dash-recent-list">
-              {recentActivities.map((item, i) => (
-                <div key={i} className="dash-recent">
-                  <div className={`dash-recent__icon dash-recent__icon--${item.icon}`}>
-                    {item.icon === 'check' && (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                    )}
-                    {item.icon === 'alert' && (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                    )}
-                    {item.icon === 'user' && (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-                    )}
-                  </div>
-                  <div className="dash-recent__content">
-                    <span className="dash-recent__action">{item.action}</span>
-                    <span className="dash-recent__meta">{item.meta}</span>
-                  </div>
-                </div>
-              ))}
+            <div className="dash-actions-list">
+              <button className="dash-action-btn dash-action-btn--blue" onClick={() => setShowModal(true)}>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                LOG CARBON DATA
+              </button>
+              <button className="dash-action-btn dash-action-btn--gray" onClick={() => navigate('/gamification')}>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                START CHALLENGE
+              </button>
+              <button className="dash-action-btn dash-action-btn--gray" onClick={() => navigate('/reports')}>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                VIEW REPORTS
+              </button>
             </div>
           </div>
         </div>
+
       </div>
 
       <footer className="dash-footer">
-        <div className="dash-footer__left">
-          <span className="dash-footer__brand">EcoSphere</span>
-          <span className="dash-footer__copy">© 2024 EcoSphere Enterprise. All rights reserved.</span>
+        <div className="dash-footer-brand">
+          <div className="dash-footer-logo">EcoSphere</div>
+          <div className="dash-footer-copy">© 2024 EcoSphere Enterprise. All rights reserved.</div>
         </div>
-        <div className="dash-footer__links">
-          <Link to="/privacy" className="dash-footer__link">Privacy Policy</Link>
-          <Link to="/terms" className="dash-footer__link">Terms of Service</Link>
-          <Link to="/help" className="dash-footer__link">Support</Link>
+        <div className="dash-footer-links">
+          <a href="#" className="dash-footer-link">Privacy Policy</a>
+          <a href="#" className="dash-footer-link">Terms of Service</a>
+          <a href="#" className="dash-footer-link">Compliance Documentation</a>
+          <a href="#" className="dash-footer-link">Support</a>
         </div>
       </footer>
 
-      {/* ── Modals ── */}
-      {activeModal && (
-        <div className="dash-modal-overlay" onClick={() => setActiveModal(null)}>
-          <div className="dash-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="dash-modal__close" onClick={() => setActiveModal(null)}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      {showModal && (
+        <div className="dash-modal-overlay" onClick={() => setShowModal(false)}>
+          <div className="dash-modal" onClick={e => e.stopPropagation()}>
+            <button className="dash-modal__close" onClick={() => setShowModal(false)}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
-
-            {activeModal === 'upload' && (
-              <>
-                <div className="dash-modal__icon dash-modal__icon--blue">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                </div>
-                <h3 className="dash-modal__title">Upload ESG Data</h3>
-                <p className="dash-modal__desc">Upload CSV, XLSX, or JSON files containing environmental, social, or governance data.</p>
-                {uploadSuccess ? (
-                  <div className="dash-modal__success">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>
-                    File uploaded successfully!
-                  </div>
-                ) : (
-                  <>
-                    <label className="dash-modal__dropzone">
-                      <input type="file" accept=".csv,.xlsx,.json" onChange={(e) => setUploadFile(e.target.files[0])} hidden />
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                      <span>{uploadFile ? uploadFile.name : 'Click to select or drag & drop'}</span>
-                      <span className="dash-modal__dropzone-hint">CSV, XLSX, JSON — Max 25MB</span>
-                    </label>
-                    <button className="dash-modal__btn dash-modal__btn--primary" onClick={handleUpload} disabled={!uploadFile}>
-                      Upload File
-                    </button>
-                  </>
-                )}
-              </>
-            )}
-
-            {activeModal === 'audit' && (
-              <>
-                <div className="dash-modal__icon dash-modal__icon--emerald">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                </div>
-                <h3 className="dash-modal__title">Review Audit</h3>
-                <p className="dash-modal__desc">Latest compliance audits pending review.</p>
-                <div className="dash-modal__list">
-                  {[
-                    { name: 'Q3 Environmental Audit', status: 'Pending', date: 'Jul 8, 2026' },
-                    { name: 'Annual GRI Disclosure', status: 'In Review', date: 'Jul 5, 2026' },
-                    { name: 'Supply Chain Ethics Audit', status: 'Pending', date: 'Jun 28, 2026' },
-                  ].map((audit, i) => (
-                    <div key={i} className="dash-modal__list-item">
-                      <div>
-                        <span className="dash-modal__list-name">{audit.name}</span>
-                        <span className="dash-modal__list-date">{audit.date}</span>
-                      </div>
-                      <span className={`dash-modal__badge dash-modal__badge--${audit.status === 'Pending' ? 'warning' : 'info'}`}>
-                        {audit.status}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <button className="dash-modal__btn" onClick={() => setActiveModal(null)}>Close</button>
-              </>
-            )}
-
-            {activeModal === 'export' && (
-              <>
-                <div className="dash-modal__icon dash-modal__icon--purple">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                </div>
-                <h3 className="dash-modal__title">Export Report</h3>
-                <p className="dash-modal__desc">Generate and download your ESG report.</p>
-                <div className="dash-modal__options">
-                  {['pdf', 'xlsx', 'csv'].map((fmt) => (
-                    <label key={fmt} className={`dash-modal__option ${exportFormat === fmt ? 'dash-modal__option--active' : ''}`}>
-                      <input type="radio" name="format" value={fmt} checked={exportFormat === fmt} onChange={() => setExportFormat(fmt)} hidden />
-                      <span className="dash-modal__option-label">{fmt.toUpperCase()}</span>
-                      <span className="dash-modal__option-desc">
-                        {fmt === 'pdf' ? 'Full formatted report' : fmt === 'xlsx' ? 'Editable spreadsheet' : 'Raw data export'}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-                <button className="dash-modal__btn dash-modal__btn--primary" onClick={handleExport}>
-                  Download {exportFormat.toUpperCase()} Report
-                </button>
-              </>
-            )}
+            <h2 className="dash-modal__title">Log Carbon Data</h2>
+            <p className="dash-modal__desc">Enter your emissions data for the current period.</p>
+            
+            <div className="dash-modal__form">
+              <div className="dash-modal__field">
+                <label>Emission Source</label>
+                <select>
+                  <option>Electricity (Scope 2)</option>
+                  <option>Company Vehicles (Scope 1)</option>
+                  <option>Business Travel (Scope 3)</option>
+                  <option>Waste Disposal (Scope 3)</option>
+                </select>
+              </div>
+              <div className="dash-modal__field">
+                <label>Amount (kg CO2e)</label>
+                <input type="number" placeholder="e.g. 500" />
+              </div>
+              <button className="dash-modal__submit" onClick={async () => {
+                try {
+                  const sourceEl = document.querySelector('.dash-modal__field select');
+                  const amountEl = document.querySelector('.dash-modal__field input[type="number"]');
+                  
+                  await axios.post('http://localhost:5000/api/data/environmental/emissions', {
+                    source: sourceEl ? sourceEl.value : 'Unknown Source',
+                    amount: amountEl && amountEl.value ? parseInt(amountEl.value) : 0
+                  });
+                  
+                  alert('Carbon data logged successfully!');
+                  setShowModal(false);
+                  if(amountEl) amountEl.value = '';
+                } catch (err) {
+                  console.error(err);
+                  alert('Error processing request.');
+                }
+              }}>Submit Data</button>
+            </div>
           </div>
         </div>
       )}

@@ -1,16 +1,18 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
 import ThemeToggle from './ThemeToggle';
-import '../pages/Dashboard/Dashboard.css';
+import './DashboardLayout.css';
 
 const sidebarNav = [
-  { id: 'dashboard', path: '/dashboard', label: 'Dashboard', icon: 'grid' },
-  { id: 'environmental', path: '/environmental', label: 'Environmental', icon: 'leaf' },
-  { id: 'social', path: '/social', label: 'Social', icon: 'users' },
-  { id: 'governance', path: '/governance', label: 'Governance', icon: 'briefcase' },
-  { id: 'gamification', path: '/gamification', label: 'Gamification', icon: 'award' },
-  { id: 'reports', path: '/reports', label: 'Reports', icon: 'file-text' },
+  { id: 'dashboard', path: '/dashboard', label: 'Dashboard', icon: 'grid', desc: 'Overview of all ESG metrics' },
+  { id: 'environmental', path: '/environmental', label: 'Environmental', icon: 'leaf', desc: 'Carbon accounting & emissions' },
+  { id: 'social', path: '/social', label: 'Social', icon: 'users', desc: 'Employee participation & CSR' },
+  { id: 'governance', path: '/governance', label: 'Governance', icon: 'briefcase', desc: 'Compliance & board oversight' },
+  { id: 'gamification', path: '/gamification', label: 'Gamification', icon: 'award', desc: 'Leaderboards & achievements' },
+  { id: 'reports', path: '/reports', label: 'Reports', icon: 'file-text', desc: 'Generate & export data' },
+  { id: 'settings', path: '/settings', label: 'Settings', icon: 'settings', desc: 'Manage your account' },
+  { id: 'help', path: '/help', label: 'Help & Support', icon: 'help', desc: 'Get assistance' }
 ];
 
 const iconPaths = {
@@ -21,6 +23,7 @@ const iconPaths = {
   award: <><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></>,
   'file-text': <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></>,
   settings: <><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></>,
+  help: <><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></>
 };
 
 function Icon({ name, className = '' }) {
@@ -35,12 +38,50 @@ export default function DashboardLayout({ children, searchPlaceholder = "Search 
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
+  
+  // Dropdown States
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [showNotifMenu, setShowNotifMenu] = useState(false);
+  const [showSearchMenu, setShowSearchMenu] = useState(false);
+  
+  // Search State
+  const [searchQuery, setSearchQuery] = useState('');
+  
+  // Notifications State
+  const [notifications, setNotifications] = useState([
+    { id: 1, text: 'Q3 Emissions report is ready for review', time: '10m ago', read: false },
+    { id: 2, text: 'New policy document uploaded by HR', time: '1h ago', read: false },
+    { id: 3, text: 'Your Carbon footprint dropped by 2%', time: '1d ago', read: true }
+  ]);
+
+  const searchRef = useRef(null);
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (searchRef.current && !searchRef.current.contains(event.target)) {
+        setShowSearchMenu(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleLogout = async () => {
     await logout();
     navigate('/login');
   };
+
+  const markAllRead = () => {
+    setNotifications(notifications.map(n => ({ ...n, read: true })));
+  };
+  
+  const unreadCount = notifications.filter(n => !n.read).length;
+
+  const filteredSearch = sidebarNav.filter(item => 
+    item.label.toLowerCase().includes(searchQuery.toLowerCase()) || 
+    item.desc.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <div className="dash">
@@ -53,7 +94,7 @@ export default function DashboardLayout({ children, searchPlaceholder = "Search 
         </div>
 
         <nav className="dash-sidebar__nav">
-          {sidebarNav.map((item) => {
+          {sidebarNav.slice(0, 6).map((item) => {
             const isActive = location.pathname.includes(item.path);
             return (
               <button
@@ -81,23 +122,110 @@ export default function DashboardLayout({ children, searchPlaceholder = "Search 
 
       <main className="dash-main">
         <header className="dash-topbar">
-          <div className="dash-topbar__search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-            <input type="text" placeholder={searchPlaceholder} className="dash-topbar__search-input" />
-          </div>
-          <div className="dash-topbar__right">
-            <button className="dash-topbar__icon-btn" title="Notifications">
+          
+          {/* Search Bar */}
+          <div className="dash-topbar__search-wrapper" ref={searchRef}>
+            <div className="dash-topbar__search">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
-            </button>
+              <input 
+                type="text" 
+                placeholder={searchPlaceholder} 
+                className="dash-topbar__search-input" 
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setShowSearchMenu(true);
+                }}
+                onFocus={() => setShowSearchMenu(true)}
+              />
+            </div>
+            {showSearchMenu && searchQuery.trim() !== '' && (
+              <div className="dash-search-menu">
+                {filteredSearch.length > 0 ? (
+                  filteredSearch.map(item => (
+                    <button 
+                      key={item.id} 
+                      className="dash-search-menu__item"
+                      onClick={() => {
+                        navigate(item.path);
+                        setShowSearchMenu(false);
+                        setSearchQuery('');
+                      }}
+                    >
+                      <div className="dash-search-menu__icon"><Icon name={item.icon} /></div>
+                      <div className="dash-search-menu__text">
+                        <span className="dash-search-menu__title">{item.label}</span>
+                        <span className="dash-search-menu__desc">{item.desc}</span>
+                      </div>
+                    </button>
+                  ))
+                ) : (
+                  <div className="dash-search-menu__empty">No results found for "{searchQuery}"</div>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="dash-topbar__right">
+            
+            {/* Notifications */}
+            <div className="dash-profile-wrapper">
+              <button 
+                className="dash-topbar__icon-btn" 
+                title="Notifications"
+                onClick={() => {
+                  setShowNotifMenu(!showNotifMenu);
+                  setShowProfileMenu(false);
+                }}
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                {unreadCount > 0 && <span className="dash-topbar__badge">{unreadCount}</span>}
+              </button>
+              
+              {showNotifMenu && (
+                <>
+                  <div className="dash-profile-overlay" onClick={() => setShowNotifMenu(false)} />
+                  <div className="dash-notif-menu">
+                    <div className="dash-notif-menu__header">
+                      <span className="dash-notif-menu__title">Notifications</span>
+                      {unreadCount > 0 && (
+                        <button className="dash-notif-menu__mark" onClick={markAllRead}>Mark all read</button>
+                      )}
+                    </div>
+                    <div className="dash-notif-menu__list">
+                      {notifications.length > 0 ? (
+                        notifications.map(n => (
+                          <div key={n.id} className={`dash-notif-item ${!n.read ? 'dash-notif-item--unread' : ''}`}>
+                            <div className="dash-notif-item__dot" />
+                            <div className="dash-notif-item__content">
+                              <p className="dash-notif-item__text">{n.text}</p>
+                              <span className="dash-notif-item__time">{n.time}</span>
+                            </div>
+                          </div>
+                        ))
+                      ) : (
+                        <div className="dash-search-menu__empty">No notifications</div>
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
             <ThemeToggle className="dash-topbar__icon-btn" />
+            
+            {/* Profile Menu */}
             <div className="dash-profile-wrapper">
               <div
                 className="dash-topbar__avatar"
-                onClick={() => setShowProfileMenu(!showProfileMenu)}
+                onClick={() => {
+                  setShowProfileMenu(!showProfileMenu);
+                  setShowNotifMenu(false);
+                }}
                 title="Profile"
               >
                 {(user?.name || user?.email || 'U').charAt(0).toUpperCase()}
@@ -125,7 +253,7 @@ export default function DashboardLayout({ children, searchPlaceholder = "Search 
                       Settings
                     </button>
                     <Link to="/help" className="dash-profile-menu__item" onClick={() => setShowProfileMenu(false)}>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      <Icon name="help" />
                       Help & Support
                     </Link>
                     <div className="dash-profile-menu__divider" />
