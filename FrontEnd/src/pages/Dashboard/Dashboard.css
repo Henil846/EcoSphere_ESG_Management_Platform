@@ -1,0 +1,139 @@
+.dashboard-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 48px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dashboard-header__logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: #0a0a0a;
+  text-decoration: none;
+}
+
+.dashboard-header__nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dashboard-header__user {
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+  letter-spacing: 0.3px;
+}
+
+.dashboard-header__logout {
+  font-size: 13px;
+  font-weight: 500;
+  color: #dc2626;
+  background: none;
+  border: 1px solid #fecaca;
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.dashboard-header__logout:hover {
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+}
+
+.dashboard-welcome {
+  max-width: 520px;
+  text-align: center;
+}
+
+.dashboard-welcome__subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #2563eb;
+  margin-bottom: 12px;
+}
+
+.dashboard-welcome__title {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 42px;
+  line-height: 1.2;
+  color: #0a0a0a;
+  margin-bottom: 20px;
+}
+
+.dashboard-welcome__text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #888;
+  margin-bottom: 36px;
+}
+
+.dashboard-welcome__meta {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+
+.dashboard-meta-item {
+  background: #f9f9f9;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 16px 24px;
+  text-align: left;
+  min-width: 120px;
+}
+
+.dashboard-meta-item__label {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 6px;
+}
+
+.dashboard-meta-item__value {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0a0a0a;
+  word-break: break-all;
+}
+
+.dashboard-footer {
+  padding: 24px 48px;
+  border-top: 1px solid #f0f0f0;
+  text-align: center;
+}
+
+.dashboard-footer__copy {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #888;
+}
